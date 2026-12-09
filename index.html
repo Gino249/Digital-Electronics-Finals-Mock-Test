@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Electronics Finals – Mock Exam Portal</title>
+<meta name="claude:search" content="A university-style mock examination portal for a Digital Electronics finals review. Multiple choice (a to e) questions cover number systems, arithmetic, Boolean algebra, K-maps, NAND/NOR, decoders, multiplexers and complements, with SVG logic gate symbols, scoring, a 75 percent pass mark and retake options.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#eef1f6;--card:#fff;--fg:#14213d;--mut:#5b6678;--line:#d5dbe6;--navy:#0b2a55;--gold:#c9a227;--ok:#15803d;--bad:#b91c1c;--sel:#e6efff;--wire:#33405a;--on:#ef4444;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141d;--card:#192130;--fg:#e8ecf3;--mut:#9aa6ba;--line:#2b3548;--navy:#0a1d3d;--sel:#1d3157;--wire:#a9b8d6;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#0f141d;--card:#192130;--fg:#e8ecf3;--mut:#9aa6ba;--line:#2b3548;--navy:#0a1d3d;--sel:#1d3157;--wire:#a9b8d6;--ok:#4ade80;--bad:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0}
+[hidden]{display:none!important}
+.hd{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.cap{background:var(--navy);color:#fff;padding:.6rem 1rem;border-radius:10px 10px 0 0;font-weight:600;letter-spacing:.02em}
+.mut{color:var(--mut)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem 1.1rem;border-radius:8px;font-weight:600;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--fg);border-color:var(--line)}.btn.gold{background:var(--gold);border-color:var(--gold);color:#1b1b1b}.btn:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:flex;gap:.75rem;align-items:flex-start;width:100%;text-align:left;padding:.65rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer;margin-bottom:.5rem}
+.opt:hover{border-color:var(--navy)}.opt.sel{background:var(--sel);border-color:var(--navy)}
+.lt{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;font-weight:700;font-size:.85rem;text-transform:uppercase}
+.sel .lt{background:var(--navy);color:#fff}.opt.good{border-color:var(--ok);background:rgba(21,128,61,.12)}.opt.badc{border-color:var(--bad);background:rgba(185,28,28,.1)}
+.nv{width:2.1rem;height:2.1rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.8rem;font-weight:600;cursor:pointer}
+.nv.done{background:var(--navy);color:#fff;border-color:var(--navy)}.nv.cur{outline:3px solid var(--gold)}
+.vis{overflow-x:auto;padding:.5rem;margin:.75rem 0;border:1px dashed var(--line);border-radius:8px;background:var(--bg)}.vis svg{display:block;margin:0 auto}
+.g{fill:var(--card);stroke:var(--fg);stroke-width:2}.gl{fill:none;stroke:var(--fg);stroke-width:2}.w{fill:none;stroke:var(--wire);stroke-width:1.6}.dot{fill:var(--wire)}
+.lb{fill:var(--fg);font:600 14px ui-monospace,Menlo,Consolas,monospace}.out{fill:#2563eb}.sg-on{fill:var(--on)}.sg-off{fill:var(--line)}
+table.km{border-collapse:separate;border-spacing:3px;font-family:ui-monospace,monospace}.km th{font-size:.72rem;color:var(--mut);padding:2px 5px;font-weight:600}
+.km td{width:42px;height:42px;position:relative;text-align:center;font-weight:700;border:1px solid var(--line);border-radius:4px;background:var(--card)}.km td i{position:absolute;top:1px;left:3px;font-size:9px;color:var(--mut);font-style:normal;font-weight:400}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center}.ring>div{width:114px;height:114px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--navy)}
+.tag{display:inline-block;padding:.1rem .55rem;border-radius:999px;font-size:.72rem;font-weight:600;background:var(--sel);color:var(--fg);border:1px solid var(--line)}
+input[type=number]{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;width:6rem}
+</style></head>
+<body>
+<header class="hd"><div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2 40 9v13c0 11-8 18-18 21C12 40 4 33 4 22V9z" fill="#c9a227"/><path d="M22 6 36 11v11c0 9-6 15-14 17C14 37 8 31 8 22V11z" fill="#0b2a55"/><path d="M13 22h6v-5h6v10h6" fill="none" stroke="#c9a227" stroke-width="2.2"/></svg>
+<div><div class="text-lg font-bold leading-tight">Digital Electronics Mock Examination Portal</div><div class="text-xs opacity-80">ECE 374 · Logic Circuits and Switching Theory · Finals Review</div></div>
+<div class="ml-auto text-right text-xs opacity-90 hidden sm:block">Multiple choice · a–e<br>Passing mark: 75%</div></div></header>
+<main class="max-w-6xl mx-auto px-4 py-6">
+
+<section id="start" class="grid gap-5 lg:grid-cols-3">
+<div class="card lg:col-span-2"><div class="cap">Examination Setup</div><div class="p-5">
+<h1 class="text-xl font-bold mb-1">Digital Electronics – Finals Mock Test</h1>
+<p class="mut text-sm mb-4">Questions are generated fresh each attempt from the course topics, so no two attempts are exactly the same.</p>
+<label class="font-semibold text-sm" for="n">Number of items (20 – 100)</label>
+<div class="flex flex-wrap items-center gap-2 mt-1 mb-4"><input id="n" type="number" min="20" max="100" value="20">
+<button class="btn alt" data-q="20">20</button><button class="btn alt" data-q="40">40</button><button class="btn alt" data-q="60">60</button><button class="btn alt" data-q="100">100</button></div>
+<div class="font-semibold text-sm mb-2">Topics covered</div><div id="tp" class="grid sm:grid-cols-2 gap-2 mb-4"></div>
+<div id="err" class="text-sm mb-3" style="color:var(--bad)"></div>
+<button id="go" class="btn gold">Begin Examination →</button></div></div>
+<aside class="card"><div class="cap">Instructions</div><ul class="p-5 text-sm space-y-2 list-disc pl-9">
+<li>Each item has choices <b>a–d</b>; choice <b>e</b> is <i>None of the above</i>.</li><li>Choose the single best answer. You may go back and change answers before submitting.</li>
+<li>Logic diagrams use standard gate symbols.</li><li>Passing score: <b>75%</b> of the total items.</li><li>After submitting you get your score, percentage, topic breakdown and answer review.</li><li>You may retake with <b>new questions</b> or the <b>same questions shuffled</b>.</li></ul></aside>
+</section>
+
+<section id="exam" hidden class="grid gap-5 lg:grid-cols-4">
+<div class="lg:col-span-3"><div class="card"><div class="cap flex items-center gap-2"><span id="qn">Question 1</span><span class="tag ml-auto" id="qt"></span></div>
+<div class="p-5"><div id="qtext" class="text-base font-medium"></div><div id="qvis"></div><div id="opts" class="mt-3"></div></div>
+<div class="p-4 flex flex-wrap gap-2 border-t" style="border-color:var(--line)"><button id="prev" class="btn alt">← Previous</button><button id="clr" class="btn alt">Clear answer</button><button id="next" class="btn">Next →</button><button id="sub" class="btn gold ml-auto">Submit exam</button></div></div></div>
+<aside><div class="card"><div class="cap">Exam Status</div><div class="p-4 text-sm">
+<div class="flex justify-between"><span class="mut">Elapsed</span><b id="timer">00:00</b></div><div class="flex justify-between mb-2"><span class="mut">Answered</span><b id="cnt">0/0</b></div><div class="bar mb-4"><i id="pg" style="width:0"></i></div>
+<div class="font-semibold mb-2">Question navigator</div><div id="nav" class="flex flex-wrap gap-1.5"></div></div></div></aside>
+</section>
+
+<section id="result" hidden></section>
+</main>
+<div id="modal" hidden class="fixed inset-0 z-50 grid place-items-center p-4" style="background:rgba(0,0,0,.55)"><div class="card p-5 max-w-sm w-full"><div class="font-bold text-lg mb-1">Submit your exam?</div><p id="mtx" class="text-sm mut mb-4"></p><div class="flex gap-2 justify-end"><button id="mno" class="btn alt">Keep working</button><button id="myes" class="btn gold">Submit now</button></div></div></div>
+
+<script>
+/* ================= LOGIC: question generators ================= */
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const B=(n,b)=>n.toString(b).toUpperCase(),pad=(s,n)=>String(s).padStart(n,"0");
+const near=(n,b)=>[n+1,n-1,n+2,n-2,n+b,n-b,n+3].filter(x=>x>=0&&x!==n).map(x=>B(x,b));
+const pc=x=>{let c=0;while(x){c+=x&1;x>>=1}return c};
+const sb=(s,b)=>`(${s})<sub>${b}</sub>`;
+const FILL=["Cannot be determined","Undefined","Both 0 and 1","High impedance (floating)"];
+const GNM={and:"AND",or:"OR",nand:"NAND",nor:"NOR",xor:"XOR",xnor:"XNOR",not:"NOT"};
+const EV=(g,v)=>{const s=v.reduce((a,b)=>a+b,0);return{and:+(s===v.length),nand:+(s!==v.length),or:+(s>0),nor:+(s===0),xor:s%2,xnor:1-s%2,not:1-v[0]}[g]};
+const evn=(n,e)=>n.g?EV(n.g,n.c.map(c=>evn(c,e))):e[n.n];
+/* ---- SVG helpers ---- */
+const svg=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="max-width:100%;height:auto" role="img">${b}</svg>`;
+function gsym(t,x,y,n){const orf=["or","nor","xor","xnor"].includes(t),inv=["nand","nor","xnor","not"].includes(t),h=n>2?((n-1)*16+16)/2:20;let d,w;
+if(t==="not"){d="M0 -13L28 0L0 13Z";w=28}
+else if(orf){d=`M0 ${-h}H8C28 ${-h} 42 ${-h*.4} 50 0C42 ${h*.4} 28 ${h} 8 ${h}H0Q14 0 0 ${-h}Z`;w=50}
+else{d=`M0 ${-h}H26A${h} ${h} 0 0 1 26 ${h}H0Z`;w=26+h}
+const off=n===1?[0]:n===2?[-10,10]:[...Array(n)].map((_,i)=>(i-(n-1)/2)*16),x0=orf?x+8:x;
+return{g:`<g transform="translate(${x},${y})"><path class="g" d="${d}"/>${t[0]==="x"?`<path class="gl" d="M-7 ${-h}Q7 0 -7 ${h}"/>`:""}${inv?`<circle class="g" cx="${w+4}" cy="0" r="4"/>`:""}</g>`,pins:off.map(o=>({x:x0,y:y+o})),out:{x:x+w+(inv?8:0),y}}}
+function gateQ(t,vals,hide){const n=vals.length,H=Math.max(70,n*20+30),cy=H/2,s=gsym(t,100,cy,n);let b="";
+s.pins.forEach((p,i)=>{b+=`<text class="lb" x="4" y="${p.y+5}">${"ABCDE"[i]}${hide?"":" = "+vals[i]}</text><path class="w" d="M${hide?26:66} ${p.y}H${p.x}"/>`});
+b+=`<path class="w" d="M${s.out.x} ${cy}h34"/><text class="lb out" x="${s.out.x+40}" y="${cy+5}">${hide?"Y":"Y = ?"}</text>`+s.g;return svg(s.out.x+105,H,b)}
+function tree(root){let k=0;const Wr=[],G=[],lv=n=>n.g?1+Math.max(...n.c.map(lv)):0;
+function go(n){if(!n.g){const y=26+k++*32;G.push(`<text class="lb" x="2" y="${y+5}">${n.n}</text>`);return{x:20,y}}
+const kids=n.c.map(go),cy=kids.reduce((s,p)=>s+p.y,0)/kids.length,left=52+(lv(n)-1)*112,s=gsym(n.g,left,cy,kids.length);
+kids.forEach((p,i)=>Wr.push(`<path class="w" d="M${p.x} ${p.y}H${left-14}V${s.pins[i].y}H${s.pins[i].x}"/>`));G.push(s.g);return s.out}
+const o=go(root);Wr.push(`<path class="w" d="M${o.x} ${o.y}h28"/>`);G.push(`<text class="lb out" x="${o.x+34}" y="${o.y+5}">F</text>`);
+return svg(o.x+64,Math.max(k,1)*32+30,Wr.join("")+G.join(""))}
+const dot=(x,y)=>`<circle class="dot" cx="${x}" cy="${y}" r="3"/>`;
+function shSvg(k,g){let b="",w,h;
+if(k==="one"){const s=gsym(g,100,45,2);h=90;w=s.out.x+90;b=`<text class="lb" x="2" y="50">A</text><path class="w" d="M20 45H56M56 ${s.pins[0].y}V${s.pins[1].y}M56 ${s.pins[0].y}H${s.pins[0].x}M56 ${s.pins[1].y}H${s.pins[1].x}M${s.out.x} 45h34"/>${dot(56,45)}<text class="lb out" x="${s.out.x+40}" y="50">Y</text>`+s.g}
+else if(k==="pair"){const s1=gsym(g,100,34,2),s2=gsym(g,100,106,2),f=gsym(g,250,70,2);h=140;w=f.out.x+90;
+const tie=(s,y,l)=>`<text class="lb" x="2" y="${y+5}">${l}</text><path class="w" d="M20 ${y}H56M56 ${s.pins[0].y}V${s.pins[1].y}M56 ${s.pins[0].y}H${s.pins[0].x}M56 ${s.pins[1].y}H${s.pins[1].x}"/>${dot(56,y)}`;
+const link=(s,p)=>`<path class="w" d="M${s.out.x} ${s.out.y}H${f.pins[p].x-22}V${f.pins[p].y}H${f.pins[p].x}"/>`;
+b=tie(s1,34,"A")+tie(s2,106,"B")+link(s1,0)+link(s2,1)+`<path class="w" d="M${f.out.x} 70h34"/><text class="lb out" x="${f.out.x+40}" y="75">Y</text>`+s1.g+s2.g+f.g}
+else{const s1=gsym(g[0],90,50,2),f=gsym(g[1],240,50,2),o=s1.out.x+24;h=100;w=f.out.x+90;
+b=`<text class="lb" x="2" y="45">A</text><text class="lb" x="2" y="65">B</text><path class="w" d="M20 40H${s1.pins[0].x}M20 60H${s1.pins[1].x}M${s1.out.x} 50H${o}M${o} ${f.pins[0].y}V${f.pins[1].y}M${o} ${f.pins[0].y}H${f.pins[0].x}M${o} ${f.pins[1].y}H${f.pins[1].x}M${f.out.x} 50h34"/>${dot(o,50)}<text class="lb out" x="${f.out.x+40}" y="55">Y</text>`+s1.g+f.g}
+return svg(w,h,b)}
+const SEG={a:"10,4 50,4 44,10 16,10",b:"52,6 52,46 46,42 46,12",c:"52,54 52,94 46,88 46,58",d:"10,96 50,96 44,90 16,90",e:"8,54 8,94 14,88 14,58",f:"8,6 8,46 14,42 14,12",g:"10,50 16,45 44,45 50,50 44,55 16,55"};
+const seg7=on=>svg(60,100,Object.keys(SEG).map(k=>`<polygon points="${SEG[k]}" class="${on.includes(k)?"sg-on":"sg-off"}"/>`).join(""));
+const PAT=["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"],bits=d=>"abcdefg".split("").map(c=>PAT[d].includes(c)?1:0).join(""),flip=s=>s.replace(/[01]/g,c=>1-c),lst=s=>s.split("").join(", ");
+/* ---- K-map / QM helpers ---- */
+const GR=[0,1,3,2],PAL=["#2563eb","#ea580c","#16a34a","#9333ea","#db2777","#0891b2"];
+function kmap(V,val,groups){const n=V.length,rb=n===3?1:2,rows=n===3?[0,1]:GR,mp=n===5?2:1,bin=(x,w)=>pad(x.toString(2),w);
+const rv=n===3?V[0]:n===4?V.slice(0,2).join(""):V.slice(1,3).join(""),cv=n===3?V.slice(1).join(""):n===4?V.slice(2).join(""):V.slice(3).join("");let o="";
+for(let a=0;a<mp;a++){o+=`<div class="inline-block mr-4 align-top">${mp===2?`<div class="text-xs font-semibold mb-1">${V[0]} = ${a}</div>`:""}<table class="km"><tr><th>${rv}\\${cv}</th>${GR.map(c=>`<th>${bin(c,2)}</th>`).join("")}</tr>`;
+rows.forEach(r=>{o+=`<tr><th>${bin(r,rb)}</th>`;GR.forEach(c=>{const m=(a<<4)|(r<<2)|c,sh=[];groups.forEach((g,i)=>{if(g.includes(m))sh.push(`inset 0 0 0 ${3*(sh.length+1)}px ${PAL[i%6]}`)});o+=`<td style="box-shadow:${sh.join(",")||"none"}"><i>${m}</i>${val(m)}</td>`});o+="</tr>"});o+="</table></div>"}return o}
+const cubeMs=(c,n)=>[...Array(1<<n).keys()].filter(m=>(m&~c.d)===c.v),union=(cs,n)=>[...new Set(cs.flatMap(c=>cubeMs(c,n)))].sort((a,b)=>a-b);
+const term=(c,V)=>{const n=V.length;let s="";V.forEach((v,i)=>{const b=1<<(n-1-i);if(!(c.d&b))s+=v+((c.v&b)?"":"′")});return s||"1"},expr=(cs,V)=>cs.map(c=>term(c,V)).join(" + ");
+function rcubes(n,k){const out=[];let t=0;while(out.length<k&&t++<60){const dc=Math.min(n-1,1+rnd(2));let d=0;while(pc(d)<dc)d|=1<<rnd(n);const c={v:rnd(1<<n)&~d,d},ms=cubeMs(c,n);
+if(out.every(o=>{const om=cubeMs(o,n);return !ms.every(m=>om.includes(m))&&!om.every(m=>ms.includes(m))}))out.push(c)}return out}
+function variants(c,n){const o=[];for(let i=0;i<n;i++){const b=1<<i;if(c.d&b)o.push({v:c.v,d:c.d&~b},{v:c.v|b,d:c.d&~b});else o.push({v:c.v^b,d:c.d},{v:c.v&~b,d:c.d|b})}return o}
+function wrongs(cs,n,V){const base=union(cs,n).join(),out=new Set();let t=0;while(out.size<5&&t++<80){const i=rnd(cs.length),nc=cs.map((c,j)=>j===i?pick(variants(c,n)):c);if(union(nc,n).join()!==base)out.add(expr(nc,V))}return[...out]}
+function qm(n,ms){let cur=new Map();ms.forEach(m=>cur.set(m+":0",{v:m,d:0}));const pr=[];
+while(cur.size){const a=[...cur.values()],u=new Set(),nx=new Map();for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){if(a[i].d!==a[j].d)continue;const x=a[i].v^a[j].v;if(x&&!(x&(x-1))){const v=a[i].v&a[j].v,d=a[i].d|x;u.add(i);u.add(j);nx.set(v+":"+d,{v,d})}}
+a.forEach((p,i)=>{if(!u.has(i))pr.push(p)});cur=nx}
+const cov=pr.map(p=>ms.filter(m=>(m&~p.d)===p.v)),idx=pr.map((_,i)=>i),ess=new Set();
+ms.forEach(m=>{const c=idx.filter(i=>cov[i].includes(m));if(c.length===1)ess.add(c[0])});
+const got=new Set();ess.forEach(i=>cov[i].forEach(m=>got.add(m)));const rest=ms.filter(m=>!got.has(m)),cand=idx.filter(i=>!ess.has(i)&&cov[i].some(m=>rest.includes(m)));let best=[],bs=null;
+if(rest.length)for(let k=1;k<(1<<cand.length);k++){const pk=cand.filter((_,i)=>k>>i&1);if(!rest.every(m=>pk.some(i=>cov[i].includes(m))))continue;const sc=[pk.length,pk.reduce((s,i)=>s+n-pc(pr[i].d),0)];if(!bs||sc[0]<bs[0]||(sc[0]===bs[0]&&sc[1]<bs[1])){bs=sc;best=pk}}
+return[...ess,...best].map(i=>pr[i])}
+const VS=n=>n===3?pick([["x","y","z"],["A","B","C"]]):n===4?pick([["w","x","y","z"],["A","B","C","D"]]):["A","B","C","D","E"];
+const mt=(k,V)=>V.map((v,i)=>(k>>(V.length-1-i))&1?v:v+"′").join(""),Mx=(k,V)=>"("+V.map((v,i)=>(k>>(V.length-1-i))&1?v+"′":v).join(" + ")+")";
+const mk=(q,pool)=>{const [a,c,w]=pick(pool);return{q:a,ans:c,wr:w}};
+/* ---- static pools ---- */
+const DEF1=[["The base (radix) of the hexadecimal number system is","16",["8","10","2","15"]],["The digits used in the octal number system are","0 to 7",["0 to 8","1 to 8","0 to 9","0 to F"]],["The hexadecimal digit that represents decimal 13 is","D",["C","E","B","F"]],
+["A number system is best defined as","a way of representing quantities using a set of digits and a base (radix)",["a table listing every logic gate","a method of simplifying Boolean functions","a set of rules for drawing circuits","a type of memory device"]],
+["In a base-r number system the coefficients range from","0 to r − 1",["1 to r","0 to r","1 to r − 1","−r to r"]],["The highest digit allowed in a base-5 number is","4",["5","3","6","9"]],["A binary digit is called a","bit",["byte","nibble","radix","coefficient"]],
+["The decimal system is a base-10 system because","it uses ten digits and weights that are powers of 10",["it has ten logic gates","it uses only 0 and 1","it uses letters A to F","its weights are powers of 2"]],["In decimal 7392, the positional weight of the digit 3 is","100",["10","1000","300","3"]],
+["In the binary number 11010.11 the bit just right of the radix point has weight","0.5",["2","0.25","1","0.1"]],["Binary numbers use the base (radix)","2",["8","10","16","1"]],["Octal numbers are base","8",["2","10","16","7"]]];
+const DEF3=[["Which Boolean operation is represented by a plus sign?","OR",["AND","NOT","NAND","XOR"]],["The AND operation is represented by","a dot or the absence of an operator",["a plus sign","a prime","a bar over a sum","an exclamation mark"]],
+["The NOT operation is represented by","a prime (or a bar)",["a dot","a plus sign","two vertical lines","a circle"]],["The output of an AND gate is 1 only when","all inputs are 1",["any input is 1","all inputs are 0","an odd number of inputs are 1","any input is 0"]],
+["The output of an OR gate is 0 only when","all inputs are 0",["all inputs are 1","any input is 0","any input is 1","an even number of inputs are 1"]],["A NOT gate (inverter)","outputs the complement of its single input",["has two inputs","outputs 1 only if both inputs are 1","always outputs 1","outputs the same value as its input"]],
+["Boolean algebra is","a mathematical tool developed in 1854 by George Boole for designing and analysing digital systems",["a method of converting bases","a family of number systems","a type of memory","a programming language"]],["A truth table lists","all possible input combinations and the resulting output",["only the inputs that give 1","the gate symbols of a circuit","the IC pin numbers","the Boolean theorems"]],
+["Excess-3 code represents decimal digit n by the 4-bit binary code for","n + 3",["n − 3","3n","n × 3","n + 8"]],["Gray code is a code in which","sequential numbers differ by only one bit",["each digit is weighted 8-4-2-1","each digit is n + 3","all codes contain two 1s","numbers are stored in 2's complement"]],
+["Which law states x + xy = x?","Absorption law",["Commutative law","De Morgan's law","Associative law","Distributive law"]],["The consensus theorem states AB + A′C + BC equals","AB + A′C",["AB + BC","A′C + BC","AB + A′C + BC′"]],["BCD represents each decimal digit by","a group of 4 bits",["a group of 3 bits","a single bit","a group of 5 bits","its Gray code"]],
+["Two switches in series controlling a lamp represent the logic operation","AND",["OR","NOT","XOR","NOR"]],["Two switches in parallel controlling a lamp represent the logic operation","OR",["AND","NOT","XNOR","NAND"]]];
+const LAW=[["x + x′","1"],["x · x′","0"],["x + x","x"],["x · x","x"],["x + 1","1"],["x · 0","0"],["x + 0","x"],["x · 1","x"],["(x′)′","x"],["x + xy","x"],["x(x + y)","x"],["x + x′y","x + y"],["x(x′ + y)","xy"],["(x + y)′","x′y′"],["(xy)′","x′ + y′"]];
+const SC=[["Two switches in series control a lamp: it lights only when both are closed. Which basic gate models this?","and"],["Two switches in parallel control a lamp: it lights when either (or both) is closed. Which basic gate models this?","or"],["The output is always the opposite of the single input. Which gate does this?","not"],
+["An alarm must sound if any one of several door sensors is triggered. Which gate fits?","or"],["A press may start only when all of its safety guards are in place. Which gate fits?","and"],["A two-input gate outputs 1 only when its inputs are different. Which gate is this?","xor"],
+["A two-input gate outputs 1 only when its inputs are the same. Which gate is this?","xnor"],["A gate outputs 0 only when all of its inputs are 1. Which gate is this?","nand"],["A gate outputs 1 only when all of its inputs are 0. Which gate is this?","nor"]];
+const ICS=[["Quad 2-input NAND gate","7400"],["Quad 2-input NOR gate","7402"],["Hex inverter (NOT gates)","7404"],["Quad 2-input AND gate","7408"],["Triple 3-input AND gate","7411"],["Quad 2-input OR gate","7432"],["Quad 2-input XOR gate","7486"],["CMOS quad 2-input NAND gate","74HC00"]];
+const DEF5=[["A NAND gate is","a NOT-AND function",["a NOT-OR function","an AND followed by an OR","an exclusive-OR gate","an OR gate with inverted inputs only"]],["A NOR gate is","a NOT-OR function",["a NOT-AND function","an exclusive-NOR gate","an OR gate","an AND followed by a NOT on one input"]],
+["The universal gates are","NAND and NOR",["AND and OR","XOR and XNOR","AND and NOT","OR and NOT"]],["A minterm is","a product (AND) term in a sum-of-products expression",["a sum term in a product-of-sums expression","a term containing only one variable","the complement of a variable","an XOR of two inputs"]],
+["A maxterm is","a sum (OR) term in a product-of-sums expression",["a product term in a sum-of-products expression","a term with all variables complemented","a term that is always 1","an AND of all inputs"]],["A sum-of-products (SOP) expression","contains AND terms that are ORed together",["contains OR terms that are ANDed together","has no complemented variables","uses only NOR gates","has exactly one term"]],
+["A product-of-sums (POS) expression","contains OR terms that are ANDed together",["contains AND terms that are ORed together","uses only XOR gates","has exactly one variable","is always equal to 0"]],["A minterm (SOP) function is implemented with NAND gates as a","two-level NAND–NAND circuit",["two-level NOR–NOR circuit","single OR gate","AND–NOR circuit","XOR–AND circuit"]],
+["A maxterm (POS) function is implemented with NOR gates as a","two-level NOR–NOR circuit",["two-level NAND–NAND circuit","single AND gate","OR–NAND circuit","XNOR–OR circuit"]],["The XOR gate output is 1 when","an odd number of inputs are 1",["an even number of inputs are 1","all inputs are 0","all inputs are 1","any input is 0"]],["The XNOR gate output is 1 when","an even number of inputs are 1 (including all 0s)",["an odd number of inputs are 1","only one input is 1","all inputs are 1 only","any input is 1"]]];
+const DEF6=[["A decoder is a combinational circuit that","converts binary information from n input lines to a maximum of 2ⁿ unique output lines",["converts 2ⁿ inputs into n outputs","stores one bit of data","selects one of many inputs for one output","compares two binary numbers"]],["How many output lines does a 3-to-8 decoder have?","8",["3","16","6","4"]],
+["How many input lines does a 4-to-16 decoder need?","4",["16","8","2","5"]],["The 7447 IC is a","BCD to seven-segment decoder with active-LOW outputs",["BCD to seven-segment decoder with active-HIGH outputs","4-bit magnitude comparator","8-to-1 multiplexer","3-to-8 decoder"]],
+["On the 7447, the lamp-test (LT) input is used to","turn ON all segments",["turn OFF all segments","blank leading zeros","select common cathode","reset the counter"]],["On the 7447, the blanking input (BI) is used to","turn OFF all segments",["turn ON all segments","select the BCD input","invert the outputs","reset the display"]],
+["An encoder is a circuit that","produces an n-bit code from 2ⁿ discrete inputs",["produces 2ⁿ outputs from n inputs","compares two numbers","adds two bits","distributes one input to many outputs"]],["Which seven-segment display type lights a segment when its input is LOW (0)?","Common anode",["Common cathode","Both types","Neither type","Biquinary type"]],
+["Which seven-segment display type lights a segment when its input is HIGH (1)?","Common cathode",["Common anode","Both types","Neither type","Excess-3 type"]],["The 7447 decoder drives a","common-anode display",["common-cathode display","relay directly","speaker","keyboard"]],["In a common-cathode display, all the LED cathodes are","tied together to ground",["tied together to +5 V","left open","connected to the clock","tied to the BCD inputs"]]];
+const DEF7=[["A multiplexer (data selector) is a circuit that","switches one of several inputs through to one output",["switches one input to one of several outputs","compares two inputs for equality","converts binary to a decimal display","adds two binary numbers"]],["A demultiplexer (data distributor) is a circuit that","switches a single input through to one of several outputs",["switches one of several inputs to one output","adds three bits","encodes 2ⁿ lines into n bits","generates parity"]],
+["A comparator is a circuit that","compares two inputs to determine whether they are equal (or which is larger)",["selects one of several inputs","distributes one input to many outputs","stores a data bit","converts Gray code to binary"]],["A multiplexer with n select lines has how many data inputs?","2ⁿ",["n","2n","n²","n + 1"]],
+["How many select lines does an 8-to-1 multiplexer need?","3",["2","4","8","1"]],["How many select lines does a 1-to-16 demultiplexer need?","4",["2","3","8","16"]],["The 74151 is a","one-of-eight data multiplexer/selector",["4-bit magnitude comparator","3-to-8 decoder/demultiplexer","quad 2-to-1 multiplexer","BCD to seven-segment decoder"]],
+["The 74157 is a","quad two-line to one-line data multiplexer",["one-of-eight multiplexer","4-bit comparator","16-line demultiplexer","BCD decoder"]],["The 74LS138 can be used as a","3-line to 8-line decoder/demultiplexer",["8-to-1 multiplexer","4-bit comparator","BCD-to-decimal encoder","quad NAND gate"]],
+["The 7485 is a","4-bit magnitude comparator",["4-bit adder","8-to-1 multiplexer","BCD to 7-segment decoder","1-to-16 demultiplexer"]],["A single-bit equality comparator is built from an","XNOR gate",["XOR gate","NAND gate","OR gate","NOT gate"]],["A decoder used as a demultiplexer receives the data signal on its","enable input",["output lines","ground pin","select lines only","clock pin"]],
+["A 74151 gives Y = LOW whatever the data inputs when its strobe is","HIGH (disabled)",["LOW (enabled)","floating","equal to A","toggling"]],["In the 7485 cascading arrangement for 8-bit words, the low-order chip's outputs feed","the cascading inputs of the high-order chip",["the data inputs of the high-order chip","the ground pin","the strobe of a 74151","an encoder"]]];
+const DEF8=[["The (r − 1)'s complement of an n-digit number N in base r is defined as","(rⁿ − 1) − N",["rⁿ − N","N − 1","rⁿ + N","(rⁿ + 1) − N"]],["The r's complement of an n-digit number N is","rⁿ − N",["(rⁿ − 1) − N","N − rⁿ","N + 1","rⁿ + N"]],
+["The r's complement is obtained by","adding 1 to the (r − 1)'s complement",["subtracting 1 from the (r − 1)'s complement","complementing each digit twice","shifting left by one","adding N to rⁿ"]],["A half adder is a circuit that","adds two bits and generates a SUM and a CARRY output",["adds three bits","adds two 4-bit words at once","subtracts two bits","compares two bits"]],
+["A full adder is a circuit that","adds three bits (two inputs and a carry-in) and gives SUM and CARRY",["adds only two bits","adds two 4-bit words","produces only a carry","inverts the sum"]],["A parallel adder is a circuit that","simultaneously adds the corresponding bits of two binary words",["adds only two single bits","adds words one bit at a time","only subtracts","compares two words"]],
+["The SN7483A is a","4-bit binary full adder with fast carry",["4-bit magnitude comparator","BCD decoder","8-to-1 multiplexer","quad XOR gate"]],["In an adder/subtractor circuit, Sub = 1 selects","subtraction",["addition","comparison","decoding","multiplexing"]],["In signed-magnitude representation the leftmost bit is","the sign bit (0 positive, 1 negative)",["the least significant bit","always 1","a carry bit","a parity bit"]],
+["In 2's-complement subtraction M − N, an end carry means","M > N, so discard the carry; the rest is the answer",["M < N, so the answer is negative","the result overflowed and is invalid","M = N","the carry must be added back"]],["The 1's complement of a binary number is formed by","changing every 1 to 0 and every 0 to 1",["adding 1 to the number","shifting the number right","reversing the bit order","subtracting 3"]]];
+const CODES={"Gray code":n=>pad(B(n^(n>>1),2),4)};const dg=f=>n=>String(n).split("").map(d=>f(+d)).join(" ");
+CODES["BCD 8421"]=dg(b=>pad(B(b,2),4));CODES["Excess-3 code"]=dg(b=>pad(B(b+3,2),4));CODES["84-2-1 code"]=dg(b=>["0000","0111","0110","0101","0100","1011","1010","1001","1000","1111"][b]);CODES["Biquinary (5043210) code"]=dg(b=>(b<5?"01":"10")+pad(B(1<<(b%5),2),5));
+const GT=["and","or","nand","nor","xor","xnor"];
+function rtree(){const lf=()=>{const v={n:pick(["A","B","C"])};return Math.random()<.3?{g:"not",c:[v]}:v},sub=()=>Math.random()<.7?{g:pick(GT),c:[lf(),lf()]}:lf();return{g:pick(GT.slice(0,4)),c:[sub(),sub()]}}
+const FN=["NOT gate (inverter)","AND gate","OR gate","NAND gate","NOR gate","XOR gate"];
+const lg=o=>o?"Logic 1":"Logic 0";
+const rbits=n=>{let s;do{s=pad(rnd(1<<n).toString(2),n)}while(+s===0);return s};
+/* ---- generators per topic ---- */
+const G1=[()=>mk(0,DEF1),()=>mk(0,DEF1),
+()=>{const b=pick([2,5,8,16]),n=1+rnd(400);return{q:`The decimal value of ${sb(B(n,b),b)} is`,ans:""+n,wr:near(n,10)}},
+()=>{const b=pick([2,5,8]),bad=b===2?"2":b===8?pick(["8","9"]):pick(["5","6"]),ok=()=>[...Array(3+rnd(3))].map(()=>rnd(b)).join(""),inv=ok().split("");inv[rnd(inv.length)]=bad;return{q:`Which of the following is NOT a valid base-${b} number?`,ans:inv.join(""),wr:[ok(),ok(),ok(),ok()]}},
+()=>{const ip=1+rnd(31),f=1+rnd(7),s=B(ip,2)+"."+pad(B(f,2),3),v=ip+f/8;return{q:`Convert ${sb(s,2)} to decimal.`,ans:""+v,wr:[ip+(f+1)/8,ip+(f-1)/8,ip+f/4,ip+f/2].map(String)}},
+()=>{const b=pick([5,6,7,9]),n=5+rnd(120);return{q:`What is the decimal equivalent of ${sb(B(n,b),b)}? (coefficients range from 0 to ${b-1})`,ans:""+n,wr:near(n,10)}}];
+const G2=[()=>{const bs=[2,8,10,16],a=pick(bs),b=pick(bs.filter(x=>x!==a)),n=8+rnd(250);return{q:`Convert ${sb(B(n,a),a)} to base ${b}.`,ans:B(n,b),wr:near(n,b)}},
+()=>{const bs=[2,8,10,16],a=pick(bs),b=pick(bs.filter(x=>x!==a)),n=8+rnd(250);return{q:`Convert ${sb(B(n,a),a)} to base ${b}.`,ans:B(n,b),wr:near(n,b)}},
+()=>{const b=pick([2,8,16]),x=20+rnd(200),y=5+rnd(x-10),add=Math.random()<.5,r=add?x+y:x-y;return{q:`Compute ${sb(B(x,b),b)} ${add?"+":"−"} ${sb(B(y,b),b)}. Give the answer in base ${b}.`,ans:B(r,b),wr:near(r,b)}},
+()=>{const b=pick([2,8,16]),x=20+rnd(200),y=5+rnd(x-10),add=Math.random()<.5,r=add?x+y:x-y;return{q:`Compute ${sb(B(x,b),b)} ${add?"+":"−"} ${sb(B(y,b),b)}. Give the answer in base ${b}.`,ans:B(r,b),wr:near(r,b)}},
+()=>{const n=16+rnd(240),h=pick([2,8]);return{q:`Convert ${sb(B(n,2),2)} to ${h===2?"base 16 (hexadecimal) by grouping 4 bits":"base 8 (octal) by grouping 3 bits"}.`,ans:B(n,h===2?16:8),wr:near(n,h===2?16:8)}},
+()=>{const b=pick([5,6,7]),x=10+rnd(60),y=3+rnd(x),r=x+y;return{q:`Add ${sb(B(x,b),b)} + ${sb(B(y,b),b)}. Give the answer in base ${b}.`,ans:B(r,b),wr:near(r,b)}},
+()=>{const n=1+rnd(255),a=pick([8,16]);return{q:`Convert ${sb(B(n,a),a)} to binary.`,ans:B(n,2),wr:near(n,2)}}];
+const G3=[()=>{const t=pick(GT),n=2+rnd(4),v=[...Array(n)].map(()=>rnd(2)),o=EV(t,v);return{q:`Determine the output Y of the ${n}-input ${GNM[t]} gate shown.`,vis:gateQ(t,v),ans:lg(o),wr:[lg(1-o),...FILL.slice(0,3)]}},
+()=>{const t=pick(GT),n=2+rnd(4),v=[...Array(n)].map(()=>rnd(2)),o=EV(t,v);return{q:`Determine the output Y of the ${n}-input ${GNM[t]} gate shown.`,vis:gateQ(t,v),ans:lg(o),wr:[lg(1-o),...FILL.slice(0,3)]}},
+()=>{const t=pick(Object.keys(GNM));return{q:"Identify the logic gate represented by the symbol below.",vis:gateQ(t,Array(t==="not"?1:2).fill(0),1),ans:GNM[t]+" gate",wr:Object.keys(GNM).filter(k=>k!==t).map(k=>GNM[k]+" gate")}},
+()=>{const [e,a]=pick(LAW);return{q:`Simplify using Boolean algebra: ${e}`,ans:a,wr:["0","1","x","x′","y","x + y","xy","x′y′","x′ + y′"]}},
+()=>{const [s,g]=pick(SC);return{q:s,ans:GNM[g]+" gate",wr:Object.keys(GNM).filter(k=>k!==g).map(k=>GNM[k]+" gate")}},
+()=>mk(0,DEF3),()=>mk(0,DEF3),
+()=>{const t=rtree(),e={A:rnd(2),B:rnd(2),C:rnd(2)},o=evn(t,e);return{q:`For A = ${e.A}, B = ${e.B}, C = ${e.C}, what is the output F of the combinational logic circuit shown?`,vis:tree(t),ans:lg(o),wr:[lg(1-o),...FILL.slice(0,3)]}}];
+const G4=[()=>{const n=pick([3,4,4,5]),V=VS(n);let cs,u;do{cs=rcubes(n,n===5?2+rnd(2):1+rnd(3));u=union(cs,n)}while(!cs.length||u.length>=(1<<n));return{q:"The K-map below has colour-coded groups of 1s. What Boolean expression does the grouping represent?",vis:`<div class="vis">${kmap(V,m=>u.includes(m)?1:0,cs.map(c=>cubeMs(c,n)))}</div>`,ans:expr(cs,V),wr:wrongs(cs,n,V)}},
+()=>{const n=pick([3,4]),V=VS(n);let cs,u;do{cs=rcubes(n,1+rnd(3));u=union(cs,n)}while(!cs.length||u.length>=(1<<n));const k=rnd(1<<n);return{q:`Given the K-map values below, what is the output F for minterm m${k}?`,vis:`<div class="vis">${kmap(V,m=>u.includes(m)?1:0,[])}</div>`,ans:u.includes(k)?"1":"0",wr:[u.includes(k)?"0":"1",...FILL.slice(0,3)]}},
+()=>{const n=pick([3,4]),V=VS(n);let cs,u;do{cs=rcubes(n,1+rnd(2));u=union(cs,n)}while(!cs.length||u.length>=(1<<n));const k=rnd(1<<n);return{q:`For F = ${expr(cs,V)} (variables ${V.join(", ")}), what is the output at minterm m${k} (${V.map((v,i)=>v+"="+((k>>(n-1-i))&1)).join(", ")})?`,ans:u.includes(k)?"1":"0",wr:[u.includes(k)?"0":"1",...FILL.slice(0,3)]}},
+()=>{const n=pick([3,4]),V=VS(n),r=rnd(n===3?2:4),c=rnd(4),RV=n===3?V[0]:V.slice(0,2).join(""),CV=n===3?V.slice(1).join(""):V.slice(2).join(""),m=(GR[r]*0+(n===3?r:GR[r]))<<2|GR[c],rb=n===3?1:2;
+return{q:`In the ${n}-variable K-map, which minterm is in the cell where row ${RV} = ${pad((n===3?r:GR[r]).toString(2),rb)} and column ${CV} = ${pad(GR[c].toString(2),2)}?`,ans:"m"+m,wr:shuf([...Array(1<<n).keys()].filter(x=>x!==m)).slice(0,4).map(x=>"m"+x)}},
+()=>{const n=pick([3,4,4,5]),V=VS(n);let ms;do{const cs=rcubes(n,1+rnd(3));ms=union(cs,n);if(Math.random()<.4)ms=[...new Set([...ms,rnd(1<<n)])].sort((a,b)=>a-b)}while(!ms.length||ms.length>=(1<<n)||ms.length<2);const ch=qm(n,ms);return{q:`Simplify F(${V.join(", ")}) = Σm(${ms.join(", ")}) using a K-map.`,ans:expr(ch,V),wr:wrongs(ch,n,V)}},
+()=>{const n=pick([3,4]),V=VS(n);let cs,ch;do{cs=rcubes(n,2+rnd(2));const u=union(cs,n);ch=u.length<(1<<n)&&u.length>1?qm(n,u):null}while(!cs.length||!ch);return{q:`Using a K-map, simplify F(${V.join(", ")}) = ${expr(cs,V)}.`,ans:expr(ch,V),wr:wrongs(ch,n,V)}}];
+const G5=[()=>{const [d,ic]=pick(ICS),a=Math.random()<.5;return a?{q:`Which IC is a ${d.toLowerCase()}?`,ans:ic,wr:ICS.filter(x=>x[1]!==ic).map(x=>x[1])}:{q:`The ${ic} IC is a`,ans:d,wr:ICS.filter(x=>x[1]!==ic).map(x=>x[0])}},
+()=>{const [d,ic]=pick(ICS.slice(0,4));return{q:`Which IC is used to build a ${d.toLowerCase().replace("quad 2-input ","two-input ").replace("hex ","")}${d.startsWith("Quad")?" (four per package)":""}?`,ans:ic,wr:ICS.filter(x=>x[1]!==ic).map(x=>x[1])}},
+()=>mk(0,DEF5),()=>mk(0,DEF5),
+()=>{const V=["x","y","z"],[a,b]=shuf([0,1,2,3,4,5,6,7]).slice(0,2).sort((p,q)=>p-q),t1=mt(a,V),t2=mt(b,V);return{q:`Given F(x, y, z) = Σm(${a}, ${b}) = ${t1} + ${t2}, the equivalent NAND-only (NAND–NAND) form is`,ans:`((${t1})′(${t2})′)′`,wr:[`((${t1})(${t2}))′`,`(${t1})′ + (${t2})′`,`((${t1})′ + (${t2})′)′`,`(${t1} + ${t2})′`]}},
+()=>{const V=["x","y","z"],[a,b]=shuf([0,1,2,3,4,5,6,7]).slice(0,2).sort((p,q)=>p-q),s1=Mx(a,V),s2=Mx(b,V);return{q:`Given F(x, y, z) = ΠM(${a}, ${b}) = ${s1}${s2}, the equivalent NOR-only (NOR–NOR) form is`,ans:`((${s1})′ + (${s2})′)′`,wr:[`((${s1})(${s2}))′`,`(${s1})′(${s2})′`,`((${s1})′(${s2})′)′`,`(${s1} + ${s2})′`]}},
+()=>{const c=pick([["one","nand","NOT gate (inverter)"],["one","nor","NOT gate (inverter)"],["pair","nand","OR gate"],["pair","nor","AND gate"],["nest",["nand","nand"],"AND gate"],["nest",["nor","nor"],"OR gate"]]),N=GNM[Array.isArray(c[1])?c[1][0]:c[1]];
+const q=c[0]==="one"?`Both inputs of a ${N} gate are shorted (tied together) to input A as shown. The circuit behaves as a`:c[0]==="pair"?`Two ${N} gates have their inputs shorted (to A and to B), and both outputs feed the inputs of a third ${N} gate. The circuit behaves as a`:`A ${N} gate with inputs A and B drives both (shorted) inputs of a second ${N} gate. The circuit behaves as a`;
+return{q,vis:shSvg(c[0],c[1]),ans:c[2],wr:FN.filter(x=>x!==c[2])}},
+()=>{const g=pick(["nand","nor"]),A=rnd(2);return{q:`With A = ${A}, what is the output Y of the ${GNM[g]} gate whose inputs are shorted together as shown?`,vis:shSvg("one",g),ans:lg(1-A),wr:[lg(A),...FILL.slice(0,3)]}}];
+const segq=()=>{const d=rnd(10);return d};
+const G6=[()=>mk(0,DEF6),()=>mk(0,DEF6),
+()=>{const d=segq();return{q:`Which segments must be ON (lit) to display the digit ${d} on a seven-segment display?`,vis:`<div class="vis">${seg7(PAT[d])}</div>`,ans:lst(PAT[d]),wr:[...Array(10).keys()].filter(x=>PAT[x]!==PAT[d]).map(x=>lst(PAT[x]))}},
+()=>{const d=segq(),ca=Math.random()<.5,b=bits(d);return{q:`To display the digit ${d} on a common-${ca?"anode":"cathode"} seven-segment display, the inputs a b c d e f g must be`,ans:ca?flip(b):b,wr:[ca?b:flip(b),...[...Array(10).keys()].filter(x=>x!==d).map(x=>ca?flip(bits(x)):bits(x))]}},
+()=>{const d=segq(),ca=Math.random()<.5,s=ca?flip(bits(d)):bits(d);return{q:`The inputs abcdefg = ${s} are applied to a common-${ca?"anode":"cathode"} seven-segment display. Which digit is shown?`,vis:`<div class="vis">${seg7(PAT[d])}</div>`,ans:""+d,wr:[...Array(10).keys()].filter(x=>x!==d).map(String)}},
+()=>{const d=pick([0,1,2,3,4,5,6,7,9]),ca=Math.random()<.5,s=bits(d),lit=[..."abcdefg"].filter((c,i)=>ca?s[i]==="0":s[i]==="1"),oth=[..."abcdefg"].filter(c=>!lit.includes(c));return{q:`The inputs abcdefg = ${s} are applied to a common-${ca?"anode":"cathode"} seven-segment display. Which segments light up?`,vis:`<div class="vis">${seg7(lit.join(""))}</div>`,ans:lst(lit.join("")),wr:[lst(oth.join("")),...[...Array(10).keys()].filter(x=>x!==d&&PAT[x]!==lit.join("")).map(x=>lst(PAT[x]))]}},
+()=>{const k=pick(Object.keys(CODES)),n=1+rnd(15),f=CODES[k],a=f(n),w=new Set();[n+1,n-1,n+2,n-2,n+3].forEach(x=>{if(x>=1&&x<=15)w.add(f(x))});Object.keys(CODES).forEach(o=>{if(o!==k)w.add(CODES[o](n))});return{q:`What is the ${k} of decimal ${n}?${n>9&&k!=="Gray code"?" (each decimal digit is coded separately)":""}`,ans:a,wr:[...w].filter(x=>x!==a)}},
+()=>{const k=pick(Object.keys(CODES)),n=1+rnd(15),f=CODES[k],a=f(n),w=new Set();[n+1,n-1,n+2,n-2,n+3].forEach(x=>{if(x>=1&&x<=15)w.add(f(x))});Object.keys(CODES).forEach(o=>{if(o!==k)w.add(CODES[o](n))});return{q:`What is the ${k} of decimal ${n}?${n>9&&k!=="Gray code"?" (each decimal digit is coded separately)":""}`,ans:a,wr:[...w].filter(x=>x!==a)}}];
+const G7=[()=>mk(0,DEF7),()=>mk(0,DEF7),()=>mk(0,DEF7),
+()=>{const I=[0,0,0,0].map(()=>rnd(2)),s=rnd(4);return{q:`A 4-to-1 multiplexer has I0, I1, I2, I3 = ${I.join(", ")} and select inputs S1S0 = ${pad(s.toString(2),2)}. The output is`,ans:`Y = I${s} = ${I[s]}`,wr:[0,1,2,3].filter(k=>k!==s).map(k=>`Y = I${k} = ${I[k]}`)}},
+()=>{const D=rnd(2),s=rnd(4);return{q:`A 1-to-4 demultiplexer has data input D = ${D} and select inputs S1S0 = ${pad(s.toString(2),2)}. Which output carries the data (all others are 0)?`,ans:"Y"+s,wr:[0,1,2,3].filter(k=>k!==s).map(k=>"Y"+k)}},
+()=>{const a=rnd(16),b=rnd(16),r=a>b?"A &gt; B":a<b?"A &lt; B":"A = B";return{q:`A 4-bit magnitude comparator receives A = ${pad(a.toString(2),4)} and B = ${pad(b.toString(2),4)}. The active result is`,ans:r,wr:["A &gt; B","A &lt; B","A = B",...FILL.slice(0,2)]}},
+()=>{const a=rnd(16),b=rnd(16),r=a>b?"A &gt; B":a<b?"A &lt; B":"A = B";return{q:`A 7485 compares A = ${pad(a.toString(2),4)} with B = ${pad(b.toString(2),4)} (single chip, cascade inputs wired for one stage). The HIGH output is`,ans:r,wr:["A &gt; B","A &lt; B","A = B",...FILL.slice(0,2)]}}];
+const G8=[()=>mk(0,DEF8),()=>mk(0,DEF8),
+()=>{const len=6+rnd(3),s=rbits(len),v=parseInt(s,2),f=flip(s),t=pad(((1<<len)-v).toString(2),len),two=Math.random()<.5;return{q:`What is the ${two?"2's":"1's"} complement of ${sb(s,2)}?`,ans:two?t:f,wr:[two?f:t,s.split("").reverse().join(""),two?pad((((1<<len)-v)^1).toString(2),len):pad((parseInt(f,2)^1).toString(2),len),two?pad(((1<<len)-v+1).toString(2).slice(-len),len):pad((v+1).toString(2).slice(-len),len)]}},
+()=>{const n=5+rnd(2),N=pad(rnd(Math.pow(10,n)),n),nine=N.replace(/\d/g,d=>9-d),ten=pad(Math.pow(10,n)-+N,n),t=Math.random()<.5;return{q:`What is the ${t?"10's":"9's"} complement of ${N}?`,ans:t?ten:nine,wr:[t?nine:ten,N.split("").reverse().join(""),pad(+nine+2,n),pad(Math.abs(+ten-1),n)]}},
+()=>{const b=pick([8,16]),n=4+rnd(2),N=pad(rnd(Math.pow(b,n)).toString(b).toUpperCase(),n),m=b-1,c=N.replace(/./g,d=>(m-parseInt(d,b)).toString(b).toUpperCase());return{q:`What is the ${b===8?"7's (diminished radix)":"15's (F's) diminished radix"} complement of ${sb(N,b)}?`,ans:c,wr:[N.split("").reverse().join(""),...[1,2,3].map(k=>pad((parseInt(c,b)+k).toString(b).toUpperCase().slice(-n),n))]}},
+()=>{const x=8+rnd(112),y=8+rnd(112);if(x===y)return G8[2]();const d=x-y,f=v=>(v<0?"−":"")+pad(B(Math.abs(v),2),7);return{q:`Using 2's complement, compute X − Y where X = ${sb(pad(B(x,2),7),2)} and Y = ${sb(pad(B(y,2),7),2)}. (Negative results are shown with a minus sign.)`,ans:f(d),wr:[f(-d),f(d+1),f(d-1),f(d+2)]}},
+()=>{const M=1000+rnd(90000),N=1000+rnd(90000);if(M===N)return G8[5]();const d=M-N,f=v=>(v<0?"−":"")+Math.abs(v);return{q:`Using 10's complement, compute ${M} − ${N}.`,ans:f(d),wr:[f(-d),f(d+1),f(d-1),f(d+10)]}},
+()=>{const n=1+rnd(60),ty=rnd(3),sm="1"+pad(B(n,2),7),oc=pad(B(255-n,2),8),tc=pad(B(256-n,2),8),a=[sm,oc,tc][ty];return{q:`Represent −${n} using 8 bits in ${["signed-magnitude","signed 1's complement","signed 2's complement"][ty]} form.`,ans:a,wr:[sm,oc,tc,"0"+pad(B(n,2),7)].filter(x=>x!==a)}},
+()=>{const A=rnd(2),Bb=rnd(2),s=A^Bb,c=A&Bb,f=(s,c)=>`SUM = ${s}, CARRY = ${c}`;return{q:`A half adder has inputs A = ${A} and B = ${Bb}. Its outputs are`,ans:f(s,c),wr:[f(1-s,c),f(s,1-c),f(1-s,1-c)]}},
+()=>{const A=rnd(2),Bb=rnd(2),C=rnd(2),t=A+Bb+C,f=(s,c)=>`SUM = ${s}, CARRY = ${c}`;return{q:`A full adder has inputs A = ${A}, B = ${Bb} and carry-in = ${C}. Its outputs are`,ans:f(t&1,t>>1),wr:[f(1-(t&1),t>>1),f(t&1,1-(t>>1)),f(1-(t&1),1-(t>>1))]}}];
+const TOPICS=["Number Systems","Arithmetic Operations","Codes & Boolean Algebra","K-Map Simplification","NAND & NOR","Decoders & Codes","MUX, DEMUX & Comparators","Complements & Adders"],GEN=[G1,G2,G3,G4,G5,G6,G7,G8];
+function mkq(ti){const g=pick(GEN[ti])(),ans=String(g.ans);let w=[...new Set(g.wr.map(String))].filter(x=>x!==ans);let opts,ci;
+if(w.length>=4&&Math.random()<.12){opts=shuf(w).slice(0,4);ci=4}else{const w3=shuf(w).slice(0,3);for(const f of shuf(FILL)){if(w3.length>=3)break;if(f!==ans&&!w3.includes(f))w3.push(f)}opts=shuf([ans,...w3]);ci=opts.indexOf(ans)}
+return{ti,q:g.q,vis:g.vis||"",opts,ci}}
+function build(n,sel){const qs=[],seen=new Set(),base=Math.floor(n/sel.length),ex=n%sel.length;
+sel.forEach((ti,j)=>{const cnt=base+(j<ex?1:0);let got=0,t=0;while(got<cnt&&t++<500){let q;try{q=mkq(ti)}catch(e){continue}const k=q.q+q.vis;if(seen.has(k)||q.ci<0)continue;seen.add(k);qs.push(q);got++}});return qs}
+function reshuffle(qs){return shuf(qs).map(q=>{const a=q.ci<4?q.opts[q.ci]:null,o=shuf(q.opts);return{...q,opts:o,ci:a===null?4:o.indexOf(a)}})}
+</script>
+
+<script>
+/* ================= UI ================= */
+const $=id=>document.getElementById(id),L="abcde";
+let S={qs:[],ans:[],cur:0,t0:0,tick:null,cfg:{n:20,sel:[]}};
+$("tp").innerHTML=TOPICS.map((t,i)=>`<label class="flex items-center gap-2 text-sm card px-3 py-2 cursor-pointer"><input type="checkbox" class="tpc" value="${i}" checked> <span><b>${i+1}.</b> ${t}</span></label>`).join("");
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{$("n").value=b.dataset.q});
+function show(id){["start","exam","result"].forEach(x=>$(x).hidden=x!==id);window.scrollTo(0,0)}
+function begin(qs){S.qs=qs;S.ans=Array(qs.length).fill(null);S.cur=0;S.t0=Date.now();clearInterval(S.tick);S.tick=setInterval(tick,1000);tick();show("exam");render()}
+function tick(){const s=Math.floor((Date.now()-S.t0)/1000);$("timer").textContent=pad(Math.floor(s/60),2)+":"+pad(s%60,2)}
+$("go").onclick=()=>{const n=parseInt($("n").value,10),sel=[...document.querySelectorAll(".tpc:checked")].map(c=>+c.value);
+if(!(n>=20&&n<=100)){$("err").textContent="Please enter a number of items from 20 to 100.";return}
+if(!sel.length){$("err").textContent="Select at least one topic.";return}
+$("err").textContent="";S.cfg={n,sel};begin(build(n,sel))};
+function render(){const q=S.qs[S.cur],N=S.qs.length;$("qn").textContent=`Question ${S.cur+1} of ${N}`;$("qt").textContent=TOPICS[q.ti];$("qtext").innerHTML=q.q;$("qvis").innerHTML=q.vis&&q.vis.startsWith("<div")?q.vis:q.vis?`<div class="vis">${q.vis}</div>`:"";
+$("opts").innerHTML=[...q.opts,"None of the above"].map((o,i)=>`<button class="opt ${S.ans[S.cur]===i?"sel":""}" data-i="${i}"><span class="lt">${L[i]}</span><span>${o}</span></button>`).join("");
+$("opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.ans[S.cur]=+b.dataset.i;render()});
+$("prev").disabled=S.cur===0;$("next").disabled=S.cur===N-1;const d=S.ans.filter(x=>x!==null).length;$("cnt").textContent=`${d}/${N}`;$("pg").style.width=(d/N*100)+"%";
+$("nav").innerHTML=S.qs.map((_,i)=>`<button class="nv ${S.ans[i]!==null?"done":""} ${i===S.cur?"cur":""}" data-i="${i}">${i+1}</button>`).join("");
+$("nav").querySelectorAll(".nv").forEach(b=>b.onclick=()=>{S.cur=+b.dataset.i;render()})}
+$("prev").onclick=()=>{if(S.cur>0){S.cur--;render()}};$("next").onclick=()=>{if(S.cur<S.qs.length-1){S.cur++;render()}};$("clr").onclick=()=>{S.ans[S.cur]=null;render()};
+$("sub").onclick=()=>{const u=S.ans.filter(x=>x===null).length;$("mtx").textContent=u?`You still have ${u} unanswered item${u>1?"s":""}. Unanswered items are scored as incorrect.`:"All items are answered. Ready to submit?";$("modal").hidden=false};
+$("mno").onclick=()=>{$("modal").hidden=true};$("myes").onclick=()=>{$("modal").hidden=true;finish()};
+function finish(){clearInterval(S.tick);const N=S.qs.length,secs=Math.floor((Date.now()-S.t0)/1000),ok=S.qs.map((q,i)=>S.ans[i]===q.ci),c=ok.filter(Boolean).length,un=S.ans.filter(x=>x===null).length,pct=c/N*100,pass=pct>=75;
+const tb=TOPICS.map((t,ti)=>{const ix=S.qs.map((q,i)=>q.ti===ti?i:-1).filter(i=>i>=0),k=ix.filter(i=>ok[i]).length;return ix.length?`<div class="mb-3"><div class="flex justify-between text-sm"><span>${t}</span><b>${k}/${ix.length} · ${(k/ix.length*100).toFixed(0)}%</b></div><div class="bar"><i style="width:${k/ix.length*100}%"></i></div></div>`:""}).join("");
+const col=pass?"var(--ok)":"var(--bad)";
+$("result").innerHTML=`<div class="card"><div class="cap flex items-center">Examination Result Slip<span class="ml-auto text-xs opacity-80">Digital Electronics · Finals Mock Test</span></div>
+<div class="p-5 grid gap-6 md:grid-cols-3 items-center"><div class="flex justify-center"><div class="ring" style="background:conic-gradient(${col} ${pct}%,var(--line) 0)"><div><div><div class="text-3xl font-extrabold">${pct.toFixed(2)}%</div><div class="text-xs mut">score</div></div></div></div></div>
+<div class="md:col-span-2"><div class="inline-block px-4 py-1 rounded-md font-extrabold tracking-wide text-white mb-3" style="background:${col}">${pass?"PASSED":"FAILED"}</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-sm"><div class="card p-3"><div class="text-2xl font-bold">${c}/${N}</div><div class="mut">Score</div></div><div class="card p-3"><div class="text-2xl font-bold">${N-c-un}</div><div class="mut">Wrong</div></div><div class="card p-3"><div class="text-2xl font-bold">${un}</div><div class="mut">Unanswered</div></div><div class="card p-3"><div class="text-2xl font-bold">${pad(Math.floor(secs/60),2)}:${pad(secs%60,2)}</div><div class="mut">Time taken</div></div></div>
+<p class="text-sm mut mt-3">Passing mark: 75% (${Math.ceil(N*.75)} of ${N} items). ${pass?"Well done. Keep reviewing the topics below to stay sharp.":`You need ${Math.ceil(N*.75)-c} more correct answer${Math.ceil(N*.75)-c>1?"s":""} to pass. Review the weaker topics below.`}</p></div></div>
+<div class="p-5 border-t" style="border-color:var(--line)"><div class="font-semibold mb-3">Performance by topic</div>${tb}</div>
+<div class="p-5 border-t flex flex-wrap gap-2" style="border-color:var(--line)"><button class="btn gold" id="rn">↻ Retake: new questions</button><button class="btn" id="rs">⇄ Retake: same questions, shuffled</button><button class="btn alt" id="rv">Review answers</button><button class="btn alt" id="rw">Wrong answers only</button><button class="btn alt" id="bk">Back to setup</button></div></div><div id="rev" class="mt-5"></div>`;
+show("result");
+$("rn").onclick=()=>begin(build(S.cfg.n,S.cfg.sel));$("rs").onclick=()=>begin(reshuffle(S.qs));$("bk").onclick=()=>show("start");
+const rev=w=>{$("rev").innerHTML=S.qs.map((q,i)=>w&&ok[i]?"":`<div class="card mb-4"><div class="cap flex"><span>Question ${i+1}</span><span class="ml-auto text-xs">${ok[i]?"✔ Correct":S.ans[i]===null?"✘ Unanswered":"✘ Incorrect"}</span></div><div class="p-4"><div class="font-medium">${q.q}</div>${q.vis?(q.vis.startsWith("<div")?q.vis:`<div class="vis">${q.vis}</div>`):""}<div class="mt-2">${[...q.opts,"None of the above"].map((o,k)=>`<div class="opt ${k===q.ci?"good":k===S.ans[i]?"badc":""}" style="cursor:default"><span class="lt">${L[k]}</span><span>${o}${k===q.ci?" <b>(correct)</b>":k===S.ans[i]?" <b>(your answer)</b>":""}</span></div>`).join("")}</div></div></div>`).join("")||`<div class="card p-4">No wrong answers. Perfect run.</div>`;$("rev").scrollIntoView({behavior:"smooth"})};
+$("rv").onclick=()=>rev(false);$("rw").onclick=()=>rev(true)}
+</script>
+</body></html>
